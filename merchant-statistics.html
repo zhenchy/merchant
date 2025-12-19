@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistik - Merchant Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .device {
+            width: 390px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .screen {
+            background: #fff;
+            border-radius: 32px;
+            height: 820px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            padding: 12px 20px 8px;
+            font-size: 12px;
+            color: #333;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar i {
+            font-size: 13px;
+        }
+
+        /* Custom Scrollbar */
+        .screen-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 8px 0;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            padding: 20px 20px 24px;
+            color: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Period Selector */
+        .period-selector {
+            padding: 16px 20px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .period-selector::-webkit-scrollbar {
+            display: none;
+        }
+
+        .period-btn {
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .period-btn.active {
+            background: #00AA13;
+            color: #fff;
+            border-color: #00AA13;
+        }
+
+        .period-btn:hover:not(.active) {
+            background: #f9fafb;
+        }
+
+        /* Content */
+        .stats-container {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+        }
+
+        .summary-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .summary-icon.revenue {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+        }
+
+        .summary-icon.orders {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .summary-icon.customers {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: #4338ca;
+        }
+
+        .summary-icon.rating {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .summary-change {
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .summary-change.positive {
+            color: #059669;
+        }
+
+        .summary-change.negative {
+            color: #dc2626;
+        }
+
+        /* Chart Card */
+        .chart-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.revenue {
+            background: #00AA13;
+        }
+
+        .legend-dot.orders {
+            background: #3b82f6;
+        }
+
+        /* Simple Bar Chart */
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 150px;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bar-container {
+            width: 100%;
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 130px;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .bar.revenue {
+            background: linear-gradient(180deg, #00D41A 0%, #00AA13 100%);
+        }
+
+        .bar.orders {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+        }
+
+        .bar-label {
+            font-size: 10px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        /* Top Products */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-rank {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .product-rank.gold {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+
+        .product-rank.silver {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: #4b5563;
+        }
+
+        .product-rank.bronze {
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            color: #c2410c;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+
+        .product-sales {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .product-revenue {
+            font-size: 13px;
+            font-weight: 700;
+            color: #00AA13;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            margin-top: auto;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #00AA13;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .home-indicator {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d0d0d0;
+            margin: 8px auto 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="device">
+        <div class="screen">
+            <div class="screen-content">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <span>9:31</span>
+                    <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-reception-4"></i>
+                        <i class="bi bi-wifi"></i>
+                        <i class="bi bi-battery-full"></i>
+                    </span>
+                </div>
+
+                <!-- Header -->
+                <div class="page-header">
+                    <div class="header-top">
+                        <a href="merchant-dashboard.html" class="back-btn">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                        <div class="header-actions">
+                            <button class="header-icon-btn">
+                                <i class="bi bi-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="page-title">Statistik</div>
+                    <div class="page-subtitle">Analisis performa toko Anda</div>
+                </div>
+
+                <!-- Period Selector -->
+                <div class="period-selector">
+                    <button class="period-btn">Hari Ini</button>
+                    <button class="period-btn active">7 Hari</button>
+                    <button class="period-btn">30 Hari</button>
+                    <button class="period-btn">3 Bulan</button>
+                    <button class="period-btn">1 Tahun</button>
+                </div>
+
+                <!-- Stats Content -->
+                <div class="stats-container">
+                    <!-- Summary Cards -->
+                    <div class="section-title">Ringkasan</div>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="summary-icon revenue">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <div class="summary-label">Total Pendapatan</div>
+                            <div class="summary-value">Rp 8.5jt</div>
+                            <div class="summary-change positive">
+                                <i class="bi bi-arrow-up"></i> +12.5%
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon orders">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                            <div class="summary-label">Total Pesanan</div>
+                            <div class="summary-value">342</div>
+                            <div class="summary-change positive">
+                                <i class="bi bi-arrow-up"></i> +8.2%
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon customers">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div class="summary-label">Pelanggan</div>
+                            <div class="summary-value">156</div>
+                            <div class="summary-change positive">
+                                <i class="bi bi-arrow-up"></i> +15.3%
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon rating">
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <div class="summary-label">Rating</div>
+                            <div class="summary-value">4.8</div>
+                            <div class="summary-change positive">
+                                <i class="bi bi-arrow-up"></i> +0.2
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Chart -->
+                    <div class="section-title">Grafik Penjualan</div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">7 Hari Terakhir</div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-dot revenue"></div>
+                                    <span>Pendapatan</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-dot orders"></div>
+                                    <span>Pesanan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 60%;"></div>
+                                    <div class="bar orders" style="height: 45%;"></div>
+                                </div>
+                                <div class="bar-label">Sen</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 75%;"></div>
+                                    <div class="bar orders" style="height: 60%;"></div>
+                                </div>
+                                <div class="bar-label">Sel</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 85%;"></div>
+                                    <div class="bar orders" style="height: 70%;"></div>
+                                </div>
+                                <div class="bar-label">Rab</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 70%;"></div>
+                                    <div class="bar orders" style="height: 55%;"></div>
+                                </div>
+                                <div class="bar-label">Kam</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 90%;"></div>
+                                    <div class="bar orders" style="height: 75%;"></div>
+                                </div>
+                                <div class="bar-label">Jum</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 100%;"></div>
+                                    <div class="bar orders" style="height: 85%;"></div>
+                                </div>
+                                <div class="bar-label">Sab</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-container">
+                                    <div class="bar revenue" style="height: 95%;"></div>
+                                    <div class="bar orders" style="height: 80%;"></div>
+                                </div>
+                                <div class="bar-label">Min</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Products -->
+                    <div class="section-title">Produk Terlaris</div>
+                    <div class="product-list">
+                        <div class="product-item">
+                            <div class="product-rank gold">1</div>
+                            <div class="product-info">
+                                <div class="product-name">Nasi Goreng Spesial</div>
+                                <div class="product-sales">89 terjual</div>
+                            </div>
+                            <div class="product-revenue">Rp 3.1jt</div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-rank silver">2</div>
+                            <div class="product-info">
+                                <div class="product-name">Mie Ayam Bakso</div>
+                                <div class="product-sales">67 terjual</div>
+                            </div>
+                            <div class="product-revenue">Rp 1.7jt</div>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-rank bronze">3</div>
+                            <div class="product-info">
+                                <div class="product-name">Ayam Bakar</div>
+                                <div class="product-sales">54 terjual</div>
+                            </div>
+                            <div class="product-revenue">Rp 2.4jt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <a href="merchant-dashboard.html" class="nav-item">
+                    <i class="bi bi-house-door"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="merchant-orders.html" class="nav-item">
+                    <i class="bi bi-receipt"></i>
+                    <span>Pesanan</span>
+                </a>
+                <a href="merchant-products.html" class="nav-item">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Produk</span>
+                </a>
+                <a href="merchant-account.html" class="nav-item">
+                    <i class="bi bi-person"></i>
+                    <span>Akun</span>
+                </a>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Period selector functionality
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produk - Merchant Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .device {
+            width: 390px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .screen {
+            background: #fff;
+            border-radius: 32px;
+            height: 820px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            padding: 12px 20px 8px;
+            font-size: 12px;
+            color: #333;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar i {
+            font-size: 13px;
+        }
+
+        /* Custom Scrollbar */
+        .screen-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 8px 0;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            padding: 20px 20px 24px;
+            color: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 16px 20px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-box {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box i {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+            color: #1f2937;
+        }
+
+        .search-box input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            padding: 20px 20px 12px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            min-height: 70px;
+            align-items: center;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            padding: 10px 18px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background: #00AA13;
+            color: #fff;
+            border-color: #00AA13;
+        }
+
+        .category-tab:hover:not(.active) {
+            background: #f9fafb;
+        }
+
+        /* Products Grid */
+        .products-container {
+            padding: 16px 20px 80px;
+            flex: 1;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00AA13;
+            margin-bottom: 8px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .stock-available {
+            color: #059669;
+        }
+
+        .stock-low {
+            color: #f59e0b;
+        }
+
+        .stock-out {
+            color: #dc2626;
+        }
+
+        .product-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-toggle.active {
+            background: #00AA13;
+        }
+
+        .product-toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-toggle.active::after {
+            left: 23px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-edit:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        /* FAB Button */
+        .fab-btn {
+            position: absolute;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 170, 19, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(0, 170, 19, 0.5);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            margin-top: auto;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #00AA13;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .home-indicator {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d0d0d0;
+            margin: 8px auto 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="device">
+        <div class="screen">
+            <div class="screen-content">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <span>9:31</span>
+                    <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-reception-4"></i>
+                        <i class="bi bi-wifi"></i>
+                        <i class="bi bi-battery-full"></i>
+                    </span>
+                </div>
+
+                <!-- Header -->
+                <div class="page-header">
+                    <div class="header-top">
+                        <a href="merchant-dashboard.html" class="back-btn">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                        <div class="header-actions">
+                            <button class="header-icon-btn">
+                                <i class="bi bi-funnel"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="page-title">Produk</div>
+                    <div class="page-subtitle">Kelola menu dan produk Anda</div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" placeholder="Cari produk...">
+                    </div>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <div class="category-tab active">Semua</div>
+                    <div class="category-tab">Makanan</div>
+                    <div class="category-tab">Minuman</div>
+                    <div class="category-tab">Snack</div>
+                    <div class="category-tab">Paket</div>
+                </div>
+
+                <!-- Products List -->
+                <div class="products-container">
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Nasi Goreng Spesial</div>
+                                    <div class="product-category">Makanan</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 35.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-available">
+                                    <i class="bi bi-check-circle-fill"></i> Tersedia (50)
+                                </div>
+                                <div class="product-toggle active"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Mie Ayam Bakso</div>
+                                    <div class="product-category">Makanan</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 25.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-available">
+                                    <i class="bi bi-check-circle-fill"></i> Tersedia (30)
+                                </div>
+                                <div class="product-toggle active"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Es Teh Manis</div>
+                                    <div class="product-category">Minuman</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 5.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-available">
+                                    <i class="bi bi-check-circle-fill"></i> Tersedia (100)
+                                </div>
+                                <div class="product-toggle active"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Ayam Bakar</div>
+                                    <div class="product-category">Makanan</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 45.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-low">
+                                    <i class="bi bi-exclamation-circle-fill"></i> Stok Rendah (5)
+                                </div>
+                                <div class="product-toggle active"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Soto Ayam</div>
+                                    <div class="product-category">Makanan</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 30.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-out">
+                                    <i class="bi bi-x-circle-fill"></i> Habis
+                                </div>
+                                <div class="product-toggle"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <div>
+                                    <div class="product-name">Jus Jeruk</div>
+                                    <div class="product-category">Minuman</div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-icon btn-edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-price">Rp 15.000</div>
+                            <div class="product-footer">
+                                <div class="product-stock stock-available">
+                                    <i class="bi bi-check-circle-fill"></i> Tersedia (25)
+                                </div>
+                                <div class="product-toggle active"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAB Button -->
+            <a href="merchant-add-product.html" class="fab-btn">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <a href="merchant-dashboard.html" class="nav-item">
+                    <i class="bi bi-house-door"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="merchant-orders.html" class="nav-item">
+                    <i class="bi bi-receipt"></i>
+                    <span>Pesanan</span>
+                </a>
+                <a href="merchant-products.html" class="nav-item active">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Produk</span>
+                </a>
+                <a href="merchant-account.html" class="nav-item">
+                    <i class="bi bi-person"></i>
+                    <span>Akun</span>
+                </a>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Category tabs functionality
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Product toggle functionality
+        document.querySelectorAll('.product-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

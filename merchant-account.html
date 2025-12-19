@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Akun - Merchant Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .device {
+            width: 390px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .screen {
+            background: #fff;
+            border-radius: 32px;
+            height: 820px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            padding: 12px 20px 8px;
+            font-size: 12px;
+            color: #333;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar i {
+            font-size: 13px;
+        }
+
+        /* Custom Scrollbar */
+        .screen-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 8px 0;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            padding: 20px 20px 32px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #fff;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #00AA13;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Account Info Section */
+        .account-section {
+            padding: 20px;
+            margin-top: -16px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-row:first-child {
+            padding-top: 0;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            text-align: right;
+        }
+
+        /* Menu Items */
+        .menu-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 8px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #1f2937;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #f9fafb;
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+
+        .menu-icon.blue {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .menu-icon.purple {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: #4338ca;
+        }
+
+        .menu-icon.orange {
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            color: #c2410c;
+        }
+
+        .menu-icon.green {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+        }
+
+        .menu-icon.red {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+        }
+
+        .menu-content {
+            flex: 1;
+        }
+
+        .menu-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+
+        .menu-subtitle {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .menu-arrow {
+            color: #d1d5db;
+            font-size: 16px;
+        }
+
+        /* Logout Button */
+        .logout-section {
+            padding: 0 20px 80px;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-logout i {
+            font-size: 18px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            margin-top: auto;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #00AA13;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .home-indicator {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d0d0d0;
+            margin: 8px auto 0;
+        }
+
+        /* Badge */
+        .badge-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-verified i {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="device">
+        <div class="screen">
+            <div class="screen-content">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <span>9:31</span>
+                    <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-reception-4"></i>
+                        <i class="bi bi-wifi"></i>
+                        <i class="bi bi-battery-full"></i>
+                    </span>
+                </div>
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="bi bi-shop"></i>
+                    </div>
+                    <div class="profile-name">
+                        Warung Makan Sederhana
+                        <span class="badge-verified">
+                            <i class="bi bi-patch-check-fill"></i>
+                            Terverifikasi
+                        </span>
+                    </div>
+                    <div class="profile-email">merchant@warungmakan.com</div>
+                </div>
+
+                <!-- Account Info -->
+                <div class="account-section">
+                    <div class="section-title">Informasi Akun</div>
+                    <div class="info-card">
+                        <div class="info-row">
+                            <span class="info-label">Nama Toko</span>
+                            <span class="info-value">Warung Makan Sederhana</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Pemilik</span>
+                            <span class="info-value">Henky Mulyadi</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Nomor Telepon</span>
+                            <span class="info-value">+62 812-3456-7890</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">merchant@warungmakan.com</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Alamat</span>
+                            <span class="info-value">Jl. Sudirman No. 123</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Pengaturan</div>
+                    <div class="menu-card">
+                        <div class="menu-item">
+                            <div class="menu-icon blue">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Edit Profil</div>
+                                <div class="menu-subtitle">Ubah informasi toko Anda</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+
+                        <div class="menu-item">
+                            <div class="menu-icon purple">
+                                <i class="bi bi-bell"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Notifikasi</div>
+                                <div class="menu-subtitle">Atur preferensi notifikasi</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+
+                        <div class="menu-item">
+                            <div class="menu-icon orange">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Keamanan</div>
+                                <div class="menu-subtitle">Ubah password & keamanan</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+
+                        <div class="menu-item">
+                            <div class="menu-icon green">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Rekening Bank</div>
+                                <div class="menu-subtitle">Kelola rekening pencairan</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Lainnya</div>
+                    <div class="menu-card">
+                        <div class="menu-item">
+                            <div class="menu-icon blue">
+                                <i class="bi bi-question-circle"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Bantuan</div>
+                                <div class="menu-subtitle">FAQ & Pusat Bantuan</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+
+                        <div class="menu-item">
+                            <div class="menu-icon purple">
+                                <i class="bi bi-file-text"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Syarat & Ketentuan</div>
+                                <div class="menu-subtitle">Kebijakan layanan</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+
+                        <div class="menu-item">
+                            <div class="menu-icon orange">
+                                <i class="bi bi-info-circle"></i>
+                            </div>
+                            <div class="menu-content">
+                                <div class="menu-title">Tentang Aplikasi</div>
+                                <div class="menu-subtitle">Versi 1.0.0</div>
+                            </div>
+                            <i class="bi bi-chevron-right menu-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <div class="logout-section">
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Keluar dari Akun
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <a href="merchant-dashboard.html" class="nav-item">
+                    <i class="bi bi-house-door"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="merchant-orders.html" class="nav-item">
+                    <i class="bi bi-receipt"></i>
+                    <span>Pesanan</span>
+                </a>
+                <a href="merchant-products.html" class="nav-item">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Produk</span>
+                </a>
+                <a href="merchant-account.html" class="nav-item active">
+                    <i class="bi bi-person"></i>
+                    <span>Akun</span>
+                </a>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function logout() {
+            window.location.href = 'index.html';
+
+        }
+    </script>
+</body>
+
+</html>

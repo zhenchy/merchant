@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Promosi - Merchant Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .device {
+            width: 390px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .screen {
+            background: #fff;
+            border-radius: 32px;
+            height: 820px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            padding: 12px 20px 8px;
+            font-size: 12px;
+            color: #333;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar i {
+            font-size: 13px;
+        }
+
+        /* Custom Scrollbar */
+        .screen-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 8px 0;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            padding: 20px 20px 24px;
+            color: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Tabs */
+        .promo-tabs {
+            padding: 16px 20px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .promo-tab {
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .promo-tab.active {
+            background: #00AA13;
+            color: #fff;
+            border-color: #00AA13;
+        }
+
+        .promo-tab:hover:not(.active) {
+            background: #f9fafb;
+        }
+
+        /* Content */
+        .promos-container {
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* Promo Card */
+        .promo-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .promo-card.discount::before {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .promo-card.cashback::before {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .promo-card.bundle::before {
+            background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .promo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+            padding-left: 8px;
+        }
+
+        .promo-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .promo-type.discount {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .promo-type.cashback {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .promo-type.bundle {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .promo-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .promo-toggle.active {
+            background: #00AA13;
+        }
+
+        .promo-toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .promo-toggle.active::after {
+            left: 23px;
+        }
+
+        .promo-content {
+            padding-left: 8px;
+        }
+
+        .promo-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .promo-desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .promo-details {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .promo-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .promo-detail i {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .promo-stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .promo-stat {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-bottom: 2px;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        /* FAB Button */
+        .fab-btn {
+            position: absolute;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00AA13 0%, #00D41A 100%);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 170, 19, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(0, 170, 19, 0.5);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            margin-top: auto;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #00AA13;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .home-indicator {
+            width: 120px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d0d0d0;
+            margin: 8px auto 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            color: #d1d5db;
+            margin-bottom: 16px;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="device">
+        <div class="screen">
+            <div class="screen-content">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <span>9:31</span>
+                    <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-reception-4"></i>
+                        <i class="bi bi-wifi"></i>
+                        <i class="bi bi-battery-full"></i>
+                    </span>
+                </div>
+
+                <!-- Header -->
+                <div class="page-header">
+                    <div class="header-top">
+                        <a href="merchant-dashboard.html" class="back-btn">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </div>
+                    <div class="page-title">Promosi</div>
+                    <div class="page-subtitle">Kelola promosi dan penawaran Anda</div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="promo-tabs">
+                    <button class="promo-tab active">Semua</button>
+                    <button class="promo-tab">Aktif</button>
+                    <button class="promo-tab">Dijadwalkan</button>
+                    <button class="promo-tab">Selesai</button>
+                </div>
+
+                <!-- Promos List -->
+                <div class="promos-container">
+                    <!-- Discount Promo -->
+                    <div class="promo-card discount">
+                        <div class="promo-header">
+                            <span class="promo-type discount">
+                                <i class="bi bi-percent"></i> Diskon
+                            </span>
+                            <div class="promo-toggle active"></div>
+                        </div>
+                        <div class="promo-content">
+                            <div class="promo-title">Diskon 20% Semua Menu</div>
+                            <div class="promo-desc">Berlaku untuk semua menu makanan dan minuman</div>
+                            <div class="promo-details">
+                                <div class="promo-detail">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>18 Des - 25 Des</span>
+                                </div>
+                                <div class="promo-detail">
+                                    <i class="bi bi-clock"></i>
+                                    <span>10:00 - 22:00</span>
+                                </div>
+                            </div>
+                            <div class="promo-stats">
+                                <div class="promo-stat">
+                                    <div class="stat-label">Digunakan</div>
+                                    <div class="stat-value">156x</div>
+                                </div>
+                                <div class="promo-stat">
+                                    <div class="stat-label">Pendapatan</div>
+                                    <div class="stat-value">Rp 2.4jt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cashback Promo -->
+                    <div class="promo-card cashback">
+                        <div class="promo-header">
+                            <span class="promo-type cashback">
+                                <i class="bi bi-cash-coin"></i> Cashback
+                            </span>
+                            <div class="promo-toggle active"></div>
+                        </div>
+                        <div class="promo-content">
+                            <div class="promo-title">Cashback 15% Max Rp 10.000</div>
+                            <div class="promo-desc">Untuk pembelian minimal Rp 50.000</div>
+                            <div class="promo-details">
+                                <div class="promo-detail">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>15 Des - 31 Des</span>
+                                </div>
+                                <div class="promo-detail">
+                                    <i class="bi bi-people"></i>
+                                    <span>Semua pelanggan</span>
+                                </div>
+                            </div>
+                            <div class="promo-stats">
+                                <div class="promo-stat">
+                                    <div class="stat-label">Digunakan</div>
+                                    <div class="stat-value">89x</div>
+                                </div>
+                                <div class="promo-stat">
+                                    <div class="stat-label">Pendapatan</div>
+                                    <div class="stat-value">Rp 4.5jt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bundle Promo -->
+                    <div class="promo-card bundle">
+                        <div class="promo-header">
+                            <span class="promo-type bundle">
+                                <i class="bi bi-box2-heart"></i> Bundle
+                            </span>
+                            <div class="promo-toggle active"></div>
+                        </div>
+                        <div class="promo-content">
+                            <div class="promo-title">Paket Hemat Nasi Goreng + Teh</div>
+                            <div class="promo-desc">Hemat Rp 5.000 dari harga normal</div>
+                            <div class="promo-details">
+                                <div class="promo-detail">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>10 Des - 20 Des</span>
+                                </div>
+                                <div class="promo-detail">
+                                    <i class="bi bi-tag"></i>
+                                    <span>Rp 35.000</span>
+                                </div>
+                            </div>
+                            <div class="promo-stats">
+                                <div class="promo-stat">
+                                    <div class="stat-label">Digunakan</div>
+                                    <div class="stat-value">124x</div>
+                                </div>
+                                <div class="promo-stat">
+                                    <div class="stat-label">Pendapatan</div>
+                                    <div class="stat-value">Rp 4.3jt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inactive Promo -->
+                    <div class="promo-card discount">
+                        <div class="promo-header">
+                            <span class="promo-type discount">
+                                <i class="bi bi-percent"></i> Diskon
+                            </span>
+                            <div class="promo-toggle"></div>
+                        </div>
+                        <div class="promo-content">
+                            <div class="promo-title">Diskon 30% Weekend Special</div>
+                            <div class="promo-desc">Khusus hari Sabtu dan Minggu</div>
+                            <div class="promo-details">
+                                <div class="promo-detail">
+                                    <i class="bi bi-calendar"></i>
+                                    <span>Setiap Weekend</span>
+                                </div>
+                                <div class="promo-detail">
+                                    <i class="bi bi-clock"></i>
+                                    <span>12:00 - 20:00</span>
+                                </div>
+                            </div>
+                            <div class="promo-stats">
+                                <div class="promo-stat">
+                                    <div class="stat-label">Digunakan</div>
+                                    <div class="stat-value">0x</div>
+                                </div>
+                                <div class="promo-stat">
+                                    <div class="stat-label">Status</div>
+                                    <div class="stat-value" style="color: #9ca3af;">Nonaktif</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAB Button -->
+            <a href="merchant-create-promo.html" class="fab-btn">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <a href="merchant-dashboard.html" class="nav-item">
+                    <i class="bi bi-house-door"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="merchant-orders.html" class="nav-item">
+                    <i class="bi bi-receipt"></i>
+                    <span>Pesanan</span>
+                </a>
+                <a href="merchant-products.html" class="nav-item">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Produk</span>
+                </a>
+                <a href="merchant-account.html" class="nav-item">
+                    <i class="bi bi-person"></i>
+                    <span>Akun</span>
+                </a>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.promo-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.promo-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Toggle functionality
+        document.querySelectorAll('.promo-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
